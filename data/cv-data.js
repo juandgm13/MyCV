@@ -40,7 +40,7 @@ window.CV = {
     },
     skills: [
       { group: { es: "Agentes & LLM", en: "Agents & LLMs" }, items: ["Multi-agent orchestration", "ReAct / task-list planners", "Tool calling", "Vision LLMs", "Local LLMs (Ollama)", "MCP", "LLM observability", "Coding agents (Claude Code, OpenCode)"] },
-      { group: { es: "Lenguajes", en: "Languages" }, items: ["Python", "Kotlin", "TypeScript", "GDScript", "C#", "C++", "PowerShell"] },
+      { group: { es: "Lenguajes", en: "Languages" }, items: ["Python", "Kotlin", "TypeScript", "GDScript", "C#", "C++"] },
       { group: { es: "3D, XR & visión", en: "3D, XR & vision" }, items: ["Godot 4", "Meta Quest", "Unreal Engine (sim data)", "Blender (Python API)", "Three.js", "ONNX Runtime"] },
       { group: { es: "Herramientas", en: "Tooling" }, items: ["FastAPI", "Streamlit", "Playwright", "Jetpack Compose", "Wear OS", "SQLite", "pytest"] },
     ],
@@ -207,33 +207,6 @@ window.CV = {
         en: "A tool to draw flight routes on a map and turn them into the signal CSVs that drive Unreal Engine simulations. It computes timing, each aircraft's attitude, interpolation and formations (air-to-air refuelling, helicopter approaches…). Works fully offline.",
       },
       tags: ["Unreal Engine", "flight sim", "geometry", "offline"],
-    },
-    {
-      name: "CriptoSummary", private: true, category: "tools", featured: false, lang: "Python",
-      signature: "CriptoSummary(trades) -> tax_report",
-      desc: {
-        es: "Macros para calcular el beneficio de operaciones cripto de cara a la declaración de la renta.",
-        en: "Scripts to compute crypto gains for the yearly tax return.",
-      },
-      tags: ["finance", "automation"],
-    },
-    {
-      name: "MyUtils", private: true, category: "tools", featured: false, lang: "PowerShell",
-      signature: "automate(boring_task) -> void",
-      desc: {
-        es: "Colección de scripts .bat y .ps1 para automatizar tareas del día a día.",
-        en: "A collection of .bat and .ps1 scripts to automate daily chores.",
-      },
-      tags: ["scripting", "Windows"],
-    },
-    {
-      name: "LearningNeuralNetworks", private: true, category: "tools", featured: false, lang: "Python",
-      signature: "learn(neurons) -> intuition",
-      desc: {
-        es: "Mis primeros pasos implementando redes neuronales desde cero. Donde empezó todo.",
-        en: "My first steps implementing neural networks from scratch. Where it all began.",
-      },
-      tags: ["ML", "from scratch"],
     },
   ],
 
