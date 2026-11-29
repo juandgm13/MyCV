@@ -22,7 +22,7 @@
 
   const LANG_COLORS = {
     Python: "#3572A5", "C#": "#178600", "C++": "#f34b7d", TypeScript: "#3178c6",
-    JavaScript: "#f1e05a", Kotlin: "#A97BFF", GDScript: "#355570", PowerShell: "#012456",
+    JavaScript: "#f1e05a", "Kotlin · TypeScript": "#A97BFF", Kotlin: "#A97BFF", GDScript: "#355570", PowerShell: "#012456",
   };
 
   let lang = store.get("cv-lang") || ((navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
@@ -125,6 +125,9 @@
   }
 
   const repoUrl = (p) => `https://github.com/${CV.profile.handle}/${p.name}`;
+  const repoLink = (p) => p.private
+    ? h("span", { class: "lang", text: ui().privateRepo })
+    : h("a", { href: repoUrl(p), target: "_blank", rel: "noopener", text: ui().viewRepo });
 
   function renderProjects() {
     const cats = ["all", ...Object.keys(CV.categories)];
@@ -146,7 +149,7 @@
         h("div", { class: "tags" }, p.tags.map((tg) => h("span", { class: "tag", text: tg }))),
         h("div", { class: "card__foot" },
           h("span", { class: "lang", style: `--lc:${LANG_COLORS[p.lang] || "#888"}`, text: p.lang }),
-          h("a", { href: repoUrl(p), target: "_blank", rel: "noopener", text: ui().viewRepo })))));
+          repoLink(p)))));
   }
 
   function renderExperience() {
