@@ -69,7 +69,6 @@ window.CV = {
     ai: { es: "Agentes IA", en: "AI agents" },
     games: { es: "Juegos / VR", en: "Games / VR" },
     apps: { es: "Apps", en: "Apps" },
-    tools: { es: "Utilidades", en: "Utilities" },
   },
 
   projects: [
@@ -200,7 +199,7 @@ window.CV = {
       tags: ["Wear OS", "Android", "watch face"],
     },
     {
-      name: "UE_SimFileCreator", private: true, category: "tools", featured: false, lang: "Python",
+      name: "UE_SimFileCreator", private: true, category: "apps", featured: false, lang: "Python",
       signature: "SimFileCreator(route) -> signals.csv",
       desc: {
         es: "Herramienta para dibujar rutas de vuelo sobre un mapa y convertirlas en los CSV de señales que alimentan simulaciones en Unreal Engine. Calcula tiempos, actitud de cada aeronave, interpolación y formaciones (reabastecimiento en vuelo, aproximaciones de helicóptero…). Funciona totalmente offline.",
