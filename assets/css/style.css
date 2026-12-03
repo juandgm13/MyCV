@@ -242,6 +242,21 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
 .job__role { color: var(--acc3); font-family: var(--mono); font-size: 14px; }
 .job p { color: var(--muted); margin: 8px 0 10px; }
 
+.threads { list-style: none; margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 55%, transparent); font-family: var(--mono); font-size: 13px; display: grid; gap: 6px; }
+.thread { display: grid; grid-template-columns: auto auto auto 1fr; gap: 8px; align-items: baseline; }
+.thread__branch { color: var(--muted); opacity: 0.6; }
+.thread__name { color: var(--acc3); }
+.thread.running .thread__dot { color: var(--warn); animation: blink 1.6s steps(1) infinite; }
+.thread.done .thread__dot { color: var(--acc); }
+.thread__text { color: var(--text); font-family: var(--sans); font-size: 14.5px; }
+
+/* ───────────── education ───────────── */
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.edu { padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; }
+.edu__id { font-family: var(--mono); font-size: 12px; color: var(--acc2); word-break: break-all; }
+.edu h3 { margin: 0; font-size: 19px; line-height: 1.25; }
+.edu__school { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
 /* ───────────── skills ───────────── */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .skill-group { padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -288,6 +303,8 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
   .plan__controls { margin: 0; }
   body { padding-bottom: 60px; }
   .ai-grid { grid-template-columns: 1fr; }
+  .thread { grid-template-columns: auto auto 1fr; }
+  .thread__text { grid-column: 2 / -1; }
   .loop { position: static; max-width: 320px; margin: 0 auto; }
   .step { padding-top: 72px; }
 }

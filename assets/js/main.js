@@ -59,7 +59,7 @@
   }
 
   /* ───────── sections ───────── */
-  const SECTIONS = ["about", "ai", "projects", "experience", "skills", "contact"];
+  const SECTIONS = ["about", "ai", "projects", "experience", "education", "skills", "contact"];
 
   function renderStepHeads() {
     SECTIONS.forEach((id, i) => {
@@ -152,17 +152,52 @@
           repoLink(p)))));
   }
 
+  const ym = (str) => { const [y, m] = str.split("-").map(Number); return { y, m }; };
+  function fmtMonth(str) {
+    const { y, m } = ym(str);
+    return new Intl.DateTimeFormat(lang, { month: "short", year: "numeric" }).format(new Date(y, m - 1, 1)).replace(".", "");
+  }
+  function fmtDuration(start, end) {
+    const s0 = ym(start);
+    const now = new Date();
+    const e0 = end ? ym(end) : { y: now.getFullYear(), m: now.getMonth() + 1 };
+    const total = (e0.y - s0.y) * 12 + (e0.m - s0.m) + 1;
+    const yrs = Math.floor(total / 12), mos = total % 12;
+    const plural = (n, [one, many]) => `${n} ${n === 1 ? one : many}`;
+    return [yrs && plural(yrs, ui().yr), mos && plural(mos, ui().mo)].filter(Boolean).join(" ");
+  }
+
   function renderExperience() {
     const jobs = CV.profile.experience;
-    $("#timeline").replaceChildren(...jobs.map((j, i) =>
-      h("li", { class: `job reveal ${j.status}` },
+    $("#timeline").replaceChildren(...jobs.map((j, i) => {
+      const period = `${fmtMonth(j.start)} — ${j.end ? fmtMonth(j.end) : ui().present} · ${fmtDuration(j.start, j.end)}`;
+      const threads = (j.threads || []).length
+        ? h("ul", { class: "threads" }, j.threads.map((th, k, arr) =>
+            h("li", { class: `thread ${th.status}` },
+              h("span", { class: "thread__branch", text: k === arr.length - 1 ? "└─" : "├─" }),
+              h("span", { class: "thread__name", text: th.name }),
+              h("span", { class: "thread__dot", text: th.status === "running" ? "●" : "✓" }),
+              h("span", { class: "thread__text", text: t(th.text) }))))
+        : null;
+      return h("li", { class: `job reveal ${j.status}` },
         h("div", { class: "job__head" },
-          h("span", { class: "job__pid", text: `pid ${4000 - i * 317} · ${t(j.period)}` }),
+          h("span", { class: "job__pid", text: `pid ${4000 - i * 317} · ${period}` }),
           h("span", { class: `job__status ${j.status}`, text: j.status === "running" ? `● ${ui().running}` : `✓ ${ui().done}` })),
         h("h3", { text: j.company }),
-        h("div", { class: "job__role", text: t(j.role) }),
+        h("div", { class: "job__role", text: `${t(j.role)}${j.place ? " · " + j.place : ""}` }),
         h("p", { text: t(j.summary) }),
-        h("div", { class: "tags" }, j.tags.map((tg) => h("span", { class: "tag", text: tg }))))));
+        threads,
+        h("div", { class: "tags" }, j.tags.map((tg) => h("span", { class: "tag", text: tg }))));
+    }));
+  }
+
+  function renderEducation() {
+    $("#education-body").replaceChildren(...CV.profile.education.map((e) =>
+      h("article", { class: "edu reveal" },
+        h("div", { class: "edu__id", text: `dataset: ${e.id}` }),
+        h("h3", { text: t(e.title) }),
+        h("div", { class: "edu__school", text: `${e.school} · ${e.years}` }),
+        h("div", { class: "tags" }, e.tags.map((tg) => h("span", { class: "tag", text: tg }))))));
   }
 
   function renderSkills() {
@@ -183,7 +218,7 @@
     e.preventDefault();
     const q = $("#ask-input").value.trim();
     const { email, github } = CV.profile.links;
-    if (email) location.href = `mailto:${email}?subject=${encodeURIComponent("Hola desde tu CV")}&body=${encodeURIComponent(q)}`;
+    if (email) location.href = `mailto:${email}?subject=${encodeURIComponent(lang === "es" ? "Hola desde tu CV" : "Hello from your CV")}&body=${encodeURIComponent(q)}`;
     else window.open(github, "_blank", "noopener");
   });
 
@@ -191,7 +226,7 @@
     document.documentElement.lang = lang;
     $("#lang-toggle").innerHTML = lang === "es" ? "<b>ES</b> / en" : "es / <b>EN</b>";
     renderPlan(); renderStepHeads(); renderHero(); renderAbout(); renderAI();
-    renderProjects(); renderExperience(); renderSkills(); renderContact();
+    renderProjects(); renderExperience(); renderEducation(); renderSkills(); renderContact();
     observeReveals();
   }
 
