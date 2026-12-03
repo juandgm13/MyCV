@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>juandgm13 — agent.run(cv)</title>
+  <meta name="description" content="CV interactivo: ingeniero de software especializado en agentes de IA, videojuegos VR y apps." />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2307090d'/><text x='5' y='23' font-family='monospace' font-size='18' fill='%2339ff9c'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="tokens" class="bg-tokens" aria-hidden="true"></canvas>
+
+  <!-- Agent plan / navigation -->
+  <nav class="plan" aria-label="Secciones">
+    <div class="plan__title">agent.plan</div>
+    <ol class="plan__list" id="plan"></ol>
+    <div class="plan__controls">
+      <button class="chip" id="lang-toggle" type="button" aria-label="Cambiar idioma">ES / EN</button>
+      <button class="chip" id="theme-toggle" type="button" aria-label="Cambiar tema">◐</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 00 BOOT -->
+    <section id="boot" class="boot">
+      <div class="term" role="log" aria-live="polite">
+        <div class="term__bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term__title">~/cv — agent.run()</span>
+          <button class="term__skip" id="skip" type="button"></button>
+        </div>
+        <div class="term__body" id="term"></div>
+      </div>
+      <div class="hero" id="hero">
+        <p class="hero__hello mono">&gt; result</p>
+        <h1 class="hero__name" id="hero-name"></h1>
+        <p class="hero__role" id="hero-role"></p>
+        <p class="hero__tag" id="hero-tag"></p>
+        <div class="hero__links" id="hero-links"></div>
+      </div>
+      <div class="scroll-hint mono" id="scroll-hint"></div>
+    </section>
+
+    <section id="about" class="step" data-tool="read_system_prompt()">
+      <div class="prompt-card reveal">
+        <div class="prompt-card__head mono"><span class="role-badge">system</span> prompt.md</div>
+        <div class="prompt-card__body" id="about-body"></div>
+      </div>
+    </section>
+
+    <section id="ai" class="step" data-tool="explain(agent_loop)">
+      <div class="ai-grid">
+        <div class="loop reveal" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="loop__svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="var(--acc)" />
+                <stop offset="1" stop-color="var(--acc2)" />
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="140" class="loop__ring" />
+            <circle cx="200" cy="200" r="140" class="loop__flow" />
+            <circle r="6" class="loop__packet"><animateMotion dur="6s" repeatCount="indefinite" path="M200,60 a140,140 0 1,1 -0.1,0" /></circle>
+            <g class="loop__node" transform="translate(200,60)"><circle r="34" /><text dy="5" data-loop="tools"></text></g>
+            <g class="loop__node" transform="translate(340,200)"><circle r="34" /><text dy="5" data-loop="observe"></text></g>
+            <g class="loop__node" transform="translate(200,340)"><circle r="34" /><text dy="5" data-loop="memory"></text></g>
+            <g class="loop__node" transform="translate(60,200)"><circle r="34" /><text dy="5" data-loop="goal"></text></g>
+            <g class="loop__core" transform="translate(200,200)"><circle r="52" /><text dy="7" data-loop="llm"></text></g>
+          </svg>
+        </div>
+        <div>
+          <p class="lead reveal" id="ai-intro"></p>
+          <div class="featured" id="featured"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="step" data-tool="list_tools(registry=&quot;github&quot;)">
+      <div class="filters reveal" id="filters" role="tablist"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="experience" class="step" data-tool="get_execution_history()">
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="education" class="step" data-tool="load_training_data()">
+      <div class="edu-grid" id="education-body"></div>
+    </section>
+
+    <section id="skills" class="step" data-tool="list_capabilities()">
+      <div class="skills" id="skills-body"></div>
+    </section>
+
+    <section id="contact" class="step" data-tool="final_answer()">
+      <div class="contact reveal">
+        <p class="lead" id="contact-text"></p>
+        <form class="ask" id="ask">
+          <span class="ask__caret mono">&gt;</span>
+          <input class="ask__input mono" id="ask-input" type="text" autocomplete="off" />
+          <button class="ask__send mono" id="ask-send" type="submit"></button>
+        </form>
+        <div class="hero__links" id="contact-links"></div>
+      </div>
+      <footer class="footer mono" id="footer"></footer>
+    </section>
+  </main>
+
+  <script src="data/cv-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
