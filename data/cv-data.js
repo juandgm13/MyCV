@@ -147,7 +147,7 @@ window.CV = {
 
   projects: [
     {
-      name: "Agent-Framework", category: "ai", featured: true, lang: "Python",
+      name: "Agent-Framework", private: true, category: "ai", featured: true, lang: "Python",
       signature: "AgentBuilder().planner(\"react\").build() -> Agent",
       desc: {
         es: "Mi framework multi-agente async-first, agnóstico del proveedor y configurable por YAML. Incluye planners intercambiables (ToolCall, ReAct, TaskList), un router de modelos por rol, memoria a corto plazo y vectorial, un bus de eventos, tracing y métricas, y workers distribuidos. Un WatchAgent revisa cada ciclo del planner, le inyecta correcciones y genera un informe de calidad. Es la base del resto de mis agentes.",
@@ -156,7 +156,7 @@ window.CV = {
       tags: ["multi-agent", "ReAct", "Ollama", "FastAPI", "observability"],
     },
     {
-      name: "RiggingAgent", category: "ai", featured: true, lang: "Python",
+      name: "RiggingAgent", private: true, category: "ai", featured: true, lang: "Python",
       signature: "RiggingAgent(mesh) -> armature + weights",
       desc: {
         es: "Agente que crea esqueletos 3D en Blender como lo haría una persona: mira la malla en vistas ortográficas con una rejilla de coordenadas, mide las articulaciones (estimación de pose en humanoides), escribe un plan de huesos, construye el armature y ajusta los pesos probando poses. Usa un LLM con visión local vía Ollama y un add-on de Blender por WebSocket, con una UI web que muestra el razonamiento en directo.",
@@ -165,7 +165,7 @@ window.CV = {
       tags: ["vision LLM", "Blender", "WebSocket", "Agent-Framework"],
     },
     {
-      name: "Trading-AI-Agent", category: "ai", featured: true, lang: "Python",
+      name: "Trading-AI-Agent", private: true, category: "ai", featured: true, lang: "Python",
       signature: "TradingAgent(symbol) -> WATCHING → OPPORTUNITY → POSITION",
       desc: {
         es: "Agente de trading autónomo basado en una máquina de estados multi-agente: un agente técnico, otros de contexto de mercado y de análisis de empresa, y un orquestador que decide. Analiza precios y noticias con LLM locales (qwen2.5 en Ollama), ejecuta operaciones en papel con Alpaca, avisa por email y tiene un dashboard en Streamlit.",
@@ -183,7 +183,7 @@ window.CV = {
       tags: ["LLM proxy", "tool calling", "FastAPI", "Ollama"],
     },
     {
-      name: "MyOpenCodeConf", category: "ai", featured: false, lang: "TypeScript",
+      name: "MyOpenCodeConf", private: true, category: "ai", featured: false, lang: "TypeScript",
       signature: "opencode --agent reddit-scout | game-composer",
       desc: {
         es: "Agentes para OpenCode con sus propias herramientas y comandos. reddit-scout busca hilos de Reddit con el MCP de Playwright y genera informes con respuestas sugeridas. game-composer compone música original para videojuegos con un MCP de Strudel y la exporta a WAV/MIDI.",
@@ -192,7 +192,7 @@ window.CV = {
       tags: ["OpenCode", "MCP", "Playwright", "generative music"],
     },
     {
-      name: "PadelCoach", category: "ai", featured: false, lang: "Kotlin · TypeScript",
+      name: "PadelCoach", private: true, category: "ai", featured: false, lang: "Kotlin · TypeScript",
       signature: "PadelCoach(watch, video360) -> insights",
       desc: {
         es: "Plataforma para mejorar en pádel. Una app de Wear OS registra cada punto con un toque, una app Android muestra estadísticas y consejos, y VideoCoach (web) sincroniza los puntos con el vídeo 360 y detecta pista, jugadores, esqueletos y pelota con visión por computador en el navegador (ONNX Runtime + Three.js).",
@@ -201,25 +201,16 @@ window.CV = {
       tags: ["computer vision", "Wear OS", "Jetpack Compose", "ONNX", "Three.js"],
     },
     {
-      name: "QuiniAgent", category: "ai", featured: false, lang: "Python",
-      signature: "QuiniAgent(jornada) -> 1X2[15]",
-      desc: {
-        es: "Agente que pronostica la Quiniela de fútbol. Por ahora tiene hecho el pipeline de datos: scrapers con Playwright de la jornada y de las cuotas de apuestas, normalización y caché. La capa de agente, sobre Agent-Framework con un planner ReAct y memoria vectorial de predicciones, está en desarrollo.",
-        en: "An agent that predicts the Spanish football pools (Quiniela). The data pipeline is built so far: Playwright scrapers for fixtures and betting odds, normalization and caching. The agent layer, on Agent-Framework with a ReAct planner and vector memory of past predictions, is in progress.",
-      },
-      tags: ["Playwright", "scraping", "Agent-Framework", "WIP"],
-    },
-    {
-      name: "AI-Game-Tester", category: "ai", featured: false, lang: "Python",
+      name: "AI-Game-Tester", private: true, stage: "concept", category: "ai", featured: false, lang: "Python",
       signature: "GameTester(godot_build) -> bug_report",
       desc: {
-        es: "Diseño de un tester de videojuegos autónomo y local: captura la partida en tiempo real, construye un estado abstracto, razona con un LLM con visión (Qwen2.5-VL) a 1–3 Hz y juega simulando el input, con memoria entre sesiones y pensado para ~8 GB de VRAM. Incluye un juego demo en Godot y el puente de captura y control.",
-        en: "Design of an autonomous, local game tester: it captures gameplay in real time, builds an abstract state, reasons with a vision LLM (Qwen2.5-VL) at 1–3 Hz and plays by simulating input, with memory across sessions and a target of ~8 GB of VRAM. Includes a Godot demo game and the capture/input bridge.",
+        es: "Concepto de un tester de videojuegos autónomo y local: captura la partida en tiempo real, construye un estado abstracto, razona con un LLM con visión (Qwen2.5-VL) a 1–3 Hz y juega simulando el input, con memoria entre sesiones y pensado para ~8 GB de VRAM. Incluye un juego demo en Godot y el puente de captura y control.",
+        en: "Concept for an autonomous, local game tester: it captures gameplay in real time, builds an abstract state, reasons with a vision LLM (Qwen2.5-VL) at 1–3 Hz and plays by simulating input, with memory across sessions and a target of ~8 GB of VRAM. Includes a Godot demo game and the capture/input bridge.",
       },
-      tags: ["vision LLM", "Godot", "QA", "WIP"],
+      tags: ["vision LLM", "Godot", "QA"],
     },
     {
-      name: "Stellar_Veil", display: "Stellar Veil", category: "games", featured: false, lang: "GDScript",
+      name: "Stellar_Veil", private: true, display: "Stellar Veil", category: "games", featured: false, lang: "GDScript",
       signature: "StellarVeil(galaxy) -> empire",
       desc: {
         es: "Juego de estrategia en tiempo real en VR para Meta Quest 3, hecho en Godot 4. Exploras galaxias, colonizas planetas, extraes recursos y comandas flotas con control espacial en primera persona y menús 3D.",
@@ -228,7 +219,7 @@ window.CV = {
       tags: ["VR", "Meta Quest 3", "Godot 4", "RTS"],
     },
     {
-      name: "SmashBots-VR", display: "SmashBots VR", category: "games", featured: false, lang: "GDScript",
+      name: "SmashBots-VR", private: true, display: "SmashBots VR", category: "games", featured: false, lang: "GDScript",
       signature: "SmashBots(core + armor[]) -> winner",
       desc: {
         es: "Combates arcade de robots en VR para Meta Quest. Montas tu robot a partir de un núcleo y piezas modulares, luchas en arenas flotantes y recoges gemas que mejoran la armadura en plena partida. Partidas de 5 a 10 minutos.",
@@ -246,13 +237,13 @@ window.CV = {
       tags: ["board game", "AI opponents", "Godot 4", "Steam Deck"],
     },
     {
-      name: "El-Desnarigado-Ecos-de-Piedra", private: true, display: "El Desnarigado: Ecos de Piedra", category: "games", featured: false, lang: "GDScript",
+      name: "El-Desnarigado-Ecos-de-Piedra", private: true, stage: "concept", display: "El Desnarigado: Ecos de Piedra", category: "games", featured: false, lang: "GDScript",
       signature: "Desnarigado(place) -> memory",
       desc: {
-        es: "Aventura narrativa en Ceuta con dualidad temporal: alternas entre Lucas, un niño del presente, y visiones del mítico Desnarigado, guiado por la resonancia emocional de los lugares. En fase de concepto.",
-        en: "A narrative adventure set in Ceuta with temporal duality: you switch between Lucas, a present-day kid, and visions of the legendary Desnarigado, guided by the emotional resonance of places. Concept stage.",
+        es: "Aventura narrativa en Ceuta con dualidad temporal: alternas entre Lucas, un niño del presente, y visiones del mítico Desnarigado, guiado por la resonancia emocional de los lugares.",
+        en: "A narrative adventure set in Ceuta with temporal duality: you switch between Lucas, a present-day kid, and visions of the legendary Desnarigado, guided by the emotional resonance of places.",
       },
-      tags: ["narrative", "Godot 4", "concept"],
+      tags: ["narrative", "Godot 4"],
     },
     {
       name: "SpinBeat", private: true, category: "apps", featured: false, lang: "Kotlin",
@@ -290,7 +281,7 @@ window.CV = {
       boot: [
         ["think", "El usuario quiere conocer a este ingeniero. Necesito cargar su perfil."],
         ["call", "load_profile(handle=\"juandgm13\")"],
-        ["ok", "perfil cargado · 10+ años en aeronáutica · 15 proyectos · 1 obsesión: agentes de IA"],
+        ["ok", "perfil cargado · 10+ años en aeronáutica · 14 proyectos · 1 obsesión: agentes de IA"],
         ["think", "Voy a construir su CV en vivo para que lo veas."],
         ["call", "render_cv(style=\"creative\", lang=\"es\")"],
       ],
@@ -310,6 +301,7 @@ window.CV = {
       featured: "destacado",
       viewRepo: "ver repo ↗",
       privateRepo: "🔒 privado",
+      concept: "fase de concepto",
       running: "en ejecución",
       done: "completado",
       present: "actualidad",
@@ -325,7 +317,7 @@ window.CV = {
       boot: [
         ["think", "The user wants to meet this engineer. I need to load the profile."],
         ["call", "load_profile(handle=\"juandgm13\")"],
-        ["ok", "profile loaded · 10+ years in aerospace · 15 projects · 1 obsession: AI agents"],
+        ["ok", "profile loaded · 10+ years in aerospace · 14 projects · 1 obsession: AI agents"],
         ["think", "I'll build the CV live so you can watch."],
         ["call", "render_cv(style=\"creative\", lang=\"en\")"],
       ],
@@ -345,6 +337,7 @@ window.CV = {
       featured: "featured",
       viewRepo: "view repo ↗",
       privateRepo: "🔒 private",
+      concept: "concept stage",
       running: "running",
       done: "completed",
       present: "present",

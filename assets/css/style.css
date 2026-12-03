@@ -226,6 +226,16 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
 
+.card.concept, .agent.concept {
+  border-style: dashed; border-color: color-mix(in srgb, var(--acc2) 45%, transparent);
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--acc2) 7%, transparent) 0 1px, transparent 1px 12px),
+    var(--panel);
+}
+.card.concept .card__sig { color: var(--muted); }
+.private-label { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.card__stage { color: var(--acc2); border: 1px dashed var(--acc2); border-radius: 6px; padding: 0 6px; }
+
 /* ───────────── timeline ───────────── */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 1px dashed var(--line); display: grid; gap: 22px; max-width: 860px; }
 .job { position: relative; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -233,7 +243,7 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
   content: ""; position: absolute; left: -33px; top: 24px; width: 12px; height: 12px; border-radius: 50%;
   background: var(--bg); border: 2px solid var(--acc);
 }
-.job.running::before { background: var(--acc); box-shadow: 0 0 0 0 var(--acc); animation: ping 1.8s infinite; }
+.job.running::before { border-color: color-mix(in srgb, var(--warn) 30%, transparent); border-top-color: var(--warn); animation: spin 0.9s linear infinite; }
 .job__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 .job__pid { color: var(--acc2); }
 .job__status.running { color: var(--warn); }
@@ -246,7 +256,11 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
 .thread { display: grid; grid-template-columns: auto auto auto 1fr; gap: 8px; align-items: baseline; }
 .thread__branch { color: var(--muted); opacity: 0.6; }
 .thread__name { color: var(--acc3); }
-.thread.running .thread__dot { color: var(--warn); animation: blink 1.6s steps(1) infinite; }
+.thread.running .thread__dot { color: var(--warn); }
+.thread__bar { grid-column: 2 / -1; height: 2px; border-radius: 2px; overflow: hidden; position: relative; background: color-mix(in srgb, var(--warn) 14%, transparent); margin: 2px 0 4px; }
+.thread__bar::after { content: ""; position: absolute; inset: 0; width: 35%; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--warn), var(--acc)); animation: progress 1.6s ease-in-out infinite; }
+.spin { display: inline-block; width: 1ch; text-align: center; color: var(--warn); }
+.job__status.running { display: inline-flex; gap: 4px; }
 .thread.done .thread__dot { color: var(--acc); }
 .thread__text { color: var(--text); font-family: var(--sans); font-size: 14.5px; }
 
@@ -287,6 +301,7 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
 @keyframes flow { to { stroke-dashoffset: -40; } }
 @keyframes pulse { 50% { transform: scale(1.06); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes progress { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 @keyframes ping { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 /* ───────────── responsive ───────────── */
