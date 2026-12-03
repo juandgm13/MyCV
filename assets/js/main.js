@@ -25,7 +25,7 @@
     JavaScript: "#f1e05a", "Kotlin · TypeScript": "#A97BFF", Kotlin: "#A97BFF", GDScript: "#355570", PowerShell: "#012456",
   };
 
-  let lang = store.get("cv-lang") || ((navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en");
+  let lang = store.get("cv-lang") || "en";
   let filter = "all";
   let bootFinished = false;
   const t = (obj) => (obj && typeof obj === "object" && !Array.isArray(obj) ? obj[lang] ?? obj.es : obj);
@@ -115,18 +115,18 @@
     const feats = CV.projects.filter((p) => p.featured);
     $("#featured").replaceChildren(...feats.map((p) => {
       const [fn, ...rest] = p.signature.split("(");
-      return h("article", { class: "agent reveal" },
+      return h("article", { class: `agent reveal${p.stage === "concept" ? " concept" : ""}` },
         h("div", { class: "agent__sig" }, h("b", { text: fn }), `(${rest.join("(")}`),
         h("p", { text: t(p.desc) }),
         h("div", { class: "card__foot" },
           h("div", { class: "tags" }, p.tags.map((tg) => h("span", { class: "tag", text: tg }))),
-          h("a", { href: repoUrl(p), target: "_blank", rel: "noopener", text: ui().viewRepo })));
+          repoLink(p)));
     }));
   }
 
   const repoUrl = (p) => `https://github.com/${CV.profile.handle}/${p.name}`;
   const repoLink = (p) => p.private
-    ? h("span", { class: "lang", text: ui().privateRepo })
+    ? h("span", { class: "private-label", text: ui().privateRepo })
     : h("a", { href: repoUrl(p), target: "_blank", rel: "noopener", text: ui().viewRepo });
 
   function renderProjects() {
@@ -139,10 +139,11 @@
       return b;
     }));
     $("#cards").replaceChildren(...CV.projects.map((p) =>
-      h("article", { class: `card reveal${filter !== "all" && p.category !== filter ? " hide" : ""}` },
+      h("article", { class: `card reveal${p.stage === "concept" ? " concept" : ""}${filter !== "all" && p.category !== filter ? " hide" : ""}` },
         h("div", { class: "card__top" },
           h("span", { class: "card__cat", text: `#${t(CV.categories[p.category])}` }),
-          p.featured ? h("span", { class: "card__feat", text: `★ ${ui().featured}` }) : null),
+          p.featured ? h("span", { class: "card__feat", text: `★ ${ui().featured}` }) : null,
+          p.stage === "concept" ? h("span", { class: "card__stage", text: `◌ ${ui().concept}` }) : null),
         h("h3", { class: "card__name", text: p.display || p.name }),
         h("code", { class: "card__sig", text: p.signature }),
         h("p", { text: t(p.desc) }),
@@ -167,6 +168,15 @@
     return [yrs && plural(yrs, ui().yr), mos && plural(mos, ui().mo)].filter(Boolean).join(" ");
   }
 
+  /* braille spinner shared by every running process */
+  const SPIN = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+  let spinFrame = 0;
+  const spinner = (cls = "") => h("span", { class: `spin ${cls}`.trim(), "aria-hidden": "true", text: reduced ? "◐" : SPIN[spinFrame] });
+  if (!reduced) setInterval(() => {
+    spinFrame = (spinFrame + 1) % SPIN.length;
+    document.querySelectorAll(".spin").forEach((el) => (el.textContent = SPIN[spinFrame]));
+  }, 80);
+
   function renderExperience() {
     const jobs = CV.profile.experience;
     $("#timeline").replaceChildren(...jobs.map((j, i) => {
@@ -176,13 +186,16 @@
             h("li", { class: `thread ${th.status}` },
               h("span", { class: "thread__branch", text: k === arr.length - 1 ? "└─" : "├─" }),
               h("span", { class: "thread__name", text: th.name }),
-              h("span", { class: "thread__dot", text: th.status === "running" ? "●" : "✓" }),
-              h("span", { class: "thread__text", text: t(th.text) }))))
+              th.status === "running" ? spinner("thread__dot") : h("span", { class: "thread__dot", text: "✓" }),
+              h("span", { class: "thread__text", text: t(th.text) }),
+              th.status === "running" ? h("span", { class: "thread__bar", "aria-hidden": "true" }) : null)))
         : null;
       return h("li", { class: `job reveal ${j.status}` },
         h("div", { class: "job__head" },
           h("span", { class: "job__pid", text: `pid ${4000 - i * 317} · ${period}` }),
-          h("span", { class: `job__status ${j.status}`, text: j.status === "running" ? `● ${ui().running}` : `✓ ${ui().done}` })),
+          j.status === "running"
+            ? h("span", { class: "job__status running" }, spinner(), ` ${ui().running}`)
+            : h("span", { class: "job__status done", text: `✓ ${ui().done}` })),
         h("h3", { text: j.company }),
         h("div", { class: "job__role", text: `${t(j.role)}${j.place ? " · " + j.place : ""}` }),
         h("p", { text: t(j.summary) }),
