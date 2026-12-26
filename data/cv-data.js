@@ -44,8 +44,8 @@ window.CV = {
       { group: { es: "Agentes & LLM", en: "Agents & LLMs" }, items: ["Multi-agent orchestration", "ReAct / task-list planners", "Tool calling", "Vision LLMs", "Local LLMs (Ollama)", "MCP", "LLM observability", "Coding agents (Claude Code, OpenCode)"] },
       { group: { es: "Visión & sistemas críticos", en: "Vision & critical systems" }, items: ["Computer vision", "Image processing", "Real-time / safety-critical", "VxWorks", "GPU", "OpenGL SC 2.0", "Vulkan"] },
       { group: { es: "Lenguajes", en: "Languages" }, items: ["C", "C++", "Python", "C#", "Kotlin", "TypeScript", "GDScript"] },
-      { group: { es: "3D, XR & simulación", en: "3D, XR & simulation" }, items: ["Unreal Engine", "Godot 4", "Meta Quest", "Blender (Python API)", "Three.js", "ONNX Runtime"] },
-      { group: { es: "Herramientas", en: "Tooling" }, items: ["Visual Studio", "FastAPI", "Streamlit", "Playwright", "Jetpack Compose", "Wear OS", "pytest"] },
+      { group: { es: "3D, XR & simulación", en: "3D, XR & simulation" }, items: ["Unreal Engine", "Godot 4", "Meta Quest", "Blender (Python API)", "Three.js", "CesiumJS", "ONNX Runtime"] },
+      { group: { es: "Herramientas", en: "Tooling" }, items: ["Visual Studio", "FastAPI", "Streamlit", "Playwright", "Jetpack Compose", "Wear OS", "Firebase", "ComfyUI", "Manim", "pytest"] },
       { group: { es: "Idiomas", en: "Spoken languages" }, items: ["Español — nativo", "English — professional"] },
     ],
     // Orden: más reciente primero. start/end en formato "AAAA-MM" (end: null = actualidad).
@@ -141,6 +141,8 @@ window.CV = {
 
   categories: {
     ai: { es: "Agentes IA", en: "AI agents" },
+    vision: { es: "Visión", en: "Vision" },
+    media: { es: "Contenido generativo", en: "Generative media" },
     games: { es: "Juegos / VR", en: "Games / VR" },
     apps: { es: "Apps", en: "Apps" },
   },
@@ -157,21 +159,24 @@ window.CV = {
     },
     {
       name: "RiggingAgent", private: true, category: "ai", featured: true, lang: "Python",
-      signature: "RiggingAgent(mesh) -> armature + weights",
+      signature: "RiggingAgent(mesh) -> armature + weights + animations",
+      status: { text: { es: "fase 6 · animación, primera versión", en: "phase 6 · animation, first version" } },
       desc: {
-        es: "Agente que crea esqueletos 3D en Blender como lo haría una persona: mira la malla en vistas ortográficas con una rejilla de coordenadas, mide las articulaciones (estimación de pose en humanoides), escribe un plan de huesos, construye el armature y ajusta los pesos probando poses. Usa un LLM con visión local vía Ollama y un add-on de Blender por WebSocket, con una UI web que muestra el razonamiento en directo.",
-        en: "An agent that rigs 3D meshes in Blender the way a person would: it looks at the mesh in orthographic views with a coordinate grid, measures joints (pose estimation for humanoids), writes a bone plan, builds the armature and tunes skin weights by testing poses. It runs a local vision LLM through Ollama and talks to a Blender add-on over WebSocket, with a web UI that streams its reasoning live.",
+        es: "Agente que crea esqueletos 3D en Blender como lo haría una persona: mira la malla, mide las articulaciones (estimación de pose en humanoides), escribe un plan de huesos, construye el armature y ajusta los pesos probando poses. Después revisas los pesos con él, hueso a hueso. Un segundo agente anima el resultado a partir de una frase: propone un ciclo (caminar, correr, saltar…), te enseña un GIF, aplica tus correcciones y lo exporta a GLB. Las animaciones se reutilizan en otras mallas con el mismo esqueleto. Funciona con LLM locales en Ollama y un add-on de Blender por WebSocket, con una UI web que muestra el razonamiento en directo.",
+        en: "An agent that rigs 3D meshes in Blender the way a person would: it looks at the mesh, measures joints (pose estimation for humanoids), writes a bone plan, builds the armature and tunes skin weights by testing poses. You then review the weights with it, bone by bone. A second agent animates the result from a single sentence: it proposes a cycle (walk, run, jump…), shows you a GIF, applies your corrections and exports it to GLB. Animations can be reused on other meshes with the same skeleton. It runs on local LLMs through Ollama and a Blender add-on over WebSocket, with a web UI that streams its reasoning live.",
       },
-      tags: ["vision LLM", "Blender", "WebSocket", "Agent-Framework"],
+      tags: ["vision LLM", "Blender", "pose estimation", "animation", "WebSocket", "Agent-Framework"],
     },
     {
-      name: "Trading-AI-Agent", private: true, category: "ai", featured: true, lang: "Python",
-      signature: "TradingAgent(symbol) -> WATCHING → OPPORTUNITY → POSITION",
+      name: "Trading-AI-Agent", category: "ai", featured: true, lang: "Python",
+      branch: "Trading-Agent_Claude", demo: "https://juandgm13.github.io/Trading-AI-Agent/",
+      signature: "daily_report(news, prices, portfolio) -> recommendations",
+      status: { running: true, text: { es: "tarea programada · L–V 7:45", en: "scheduled task · Mon–Fri 7:45" } },
       desc: {
-        es: "Agente de trading autónomo basado en una máquina de estados multi-agente: un agente técnico, otros de contexto de mercado y de análisis de empresa, y un orquestador que decide. Analiza precios y noticias con LLM locales (qwen2.5 en Ollama), ejecuta operaciones en papel con Alpaca, avisa por email y tiene un dashboard en Streamlit.",
-        en: "An autonomous trading agent built on a multi-agent state machine: a technical-analysis agent, market-context and company-analysis agents, and an orchestrator that decides. It analyzes prices and news with local LLMs (qwen2.5 on Ollama), paper-trades through Alpaca, sends email alerts and has a Streamlit dashboard.",
+        es: "Hoy es una tarea programada de Claude Code: cada día laborable, antes de que abra la bolsa, recoge noticias, precios, tipos de interés y cripto de fuentes públicas. Python calcula los indicadores técnicos y Claude los analiza, compara con el informe anterior y redacta uno nuevo en español, didáctico y con recomendaciones directas, que se publica solo en GitHub Pages. Nació como un agente local multi-agente con máquina de estados, LLM en Ollama y operaciones en papel con Alpaca.",
+        en: "Today it is a Claude Code scheduled task: every weekday, before the stock market opens, it gathers news, prices, interest rates and crypto data from public sources. Python computes the technical indicators, and Claude analyzes them, checks the previous report and writes a new one in Spanish, made for learning and with direct recommendations, which is published automatically to GitHub Pages. It started as a local multi-agent state machine with LLMs on Ollama and paper trading through Alpaca.",
       },
-      tags: ["state machine", "Ollama", "Alpaca", "Streamlit"],
+      tags: ["Claude Code", "scheduled task", "GitHub Pages", "technical analysis", "Ollama", "Alpaca"],
     },
     {
       name: "PromptInterceptor", category: "ai", featured: true, lang: "Python",
@@ -210,6 +215,42 @@ window.CV = {
       tags: ["vision LLM", "Godot", "QA"],
     },
     {
+      name: "landing-video-generator", display: "Landing Video Generator", category: "vision", featured: false, lang: "Python",
+      signature: "approach(runway, trajectory) -> video + ground_truth",
+      desc: {
+        es: "Genera vídeos sintéticos de aproximación y aterrizaje para algoritmos de visión, con ground truth en cada fotograma: pose de la cámara, esquinas de la pista en píxeles y polígono visible. Renderiza con CesiumJS sobre Google Photorealistic 3D Tiles. Su interfaz web, Approach Studio, permite editar la trayectoria en vivo y elegir la hora, del día a la noche con las luces del aeropuerto.",
+        en: "Generates synthetic approach and landing videos for vision algorithms, with ground truth on every frame: camera pose, runway corners in pixels and visible runway polygon. It renders with CesiumJS on top of Google Photorealistic 3D Tiles. Its web UI, Approach Studio, lets you edit the trajectory live and pick the time, from daylight to night with airport lights.",
+      },
+      tags: ["synthetic data", "ground truth", "CesiumJS", "3D Tiles", "OpenCV"],
+    },
+    {
+      name: "computer-vision-papers", private: true, display: "Computer Vision Papers", category: "vision", featured: false, lang: "Python",
+      signature: "explain(paper) -> summary + video[es, en]",
+      desc: {
+        es: "Papers de visión por computador explicados para cualquiera. Los 10 primeros tratan el aterrizaje por visión, desde la transformada de Hough hasta YOLO. Cada uno tiene una ficha y un vídeo animado en español e inglés, generado por código con Manim, voz sintética local (Piper) y subtítulos.",
+        en: "Computer vision papers explained for anyone. The first 10 cover vision-based landing, from the Hough transform to YOLO. Each one has a summary and an animated video in Spanish and English, generated from code with Manim, local synthetic speech (Piper) and subtitles.",
+      },
+      tags: ["runway detection", "Manim", "Piper TTS", "ffmpeg"],
+    },
+    {
+      name: "VideoPipeline", private: true, category: "media", featured: false, lang: "Python",
+      signature: "vp.run(theme) -> video[30..60 min]",
+      desc: {
+        es: "Pipeline que genera en local vídeos de 30 a 60 minutos de vuelos de dron sobre paisajes con música chill. Encadena en ComfyUI imágenes (Flux), vídeo (Wan 2.2), interpolación (RIFE) y música (ACE-Step), y monta el resultado con ffmpeg, con miniatura y textos para YouTube. Se puede parar y reanudar, y se maneja por consola o desde una web para revisar y regenerar planos.",
+        en: "A pipeline that generates 30 to 60 minute videos of drone flights over landscapes with chill music, all locally. It chains images (Flux), video (Wan 2.2), interpolation (RIFE) and music (ACE-Step) in ComfyUI, then edits everything with ffmpeg, including thumbnail and YouTube texts. It can be stopped and resumed, and runs from the command line or a web UI to review and regenerate shots.",
+      },
+      tags: ["ComfyUI", "Flux", "Wan 2.2", "ACE-Step", "ffmpeg", "Ollama"],
+    },
+    {
+      name: "game-assets-generator", private: true, display: "Game Assets Generator", category: "media", featured: false, lang: "Python",
+      signature: "gag.run(style, assets[]) -> glb + ogg + wav",
+      desc: {
+        es: "Genera los assets de un juego en local a partir de un YAML con el estilo y la lista: imágenes, mallas 3D, música y efectos con ComfyUI. En una interfaz web eliges, retocas y apruebas antes de exportar al juego, y solo se rehace lo que cambia. Incluye el ejemplo completo de Urban Bloom, con 153 assets.",
+        en: "Generates a game's assets locally from a YAML file with the style and the asset list: images, 3D meshes, music and sound effects with ComfyUI. In a web UI you pick, retouch and approve before exporting to the game, and only what changed is rebuilt. Includes the full Urban Bloom example, with 153 assets.",
+      },
+      tags: ["ComfyUI", "text-to-3D", "FLUX.2", "game audio", "Ollama"],
+    },
+    {
       name: "Stellar_Veil", private: true, display: "Stellar Veil", category: "games", featured: false, lang: "GDScript",
       signature: "StellarVeil(galaxy) -> empire",
       desc: {
@@ -244,6 +285,15 @@ window.CV = {
         en: "A narrative adventure set in Ceuta with temporal duality: you switch between Lucas, a present-day kid, and visions of the legendary Desnarigado, guided by the emotional resonance of places.",
       },
       tags: ["narrative", "Godot 4"],
+    },
+    {
+      name: "MyHomeApp", private: true, display: "MyHome", category: "apps", featured: false, lang: "Kotlin",
+      signature: "MyHome(weekly_menu) -> shopping_list",
+      desc: {
+        es: "App Android para llevar la casa en pareja: un hogar compartido con recetas, menú semanal y una lista de la compra que se genera sola desde el menú, sumando ingredientes según las raciones. Se sincroniza entre móviles y también funciona sin conexión.",
+        en: "An Android app for couples to run their home: a shared household with recipes, a weekly menu and a shopping list generated from that menu, adding up ingredients by servings. It syncs across phones and also works offline.",
+      },
+      tags: ["Android", "Jetpack Compose", "Firebase", "offline-first"],
     },
     {
       name: "SpinBeat", private: true, category: "apps", featured: false, lang: "Kotlin",
@@ -281,7 +331,7 @@ window.CV = {
       boot: [
         ["think", "El usuario quiere conocer a este ingeniero. Necesito cargar su perfil."],
         ["call", "load_profile(handle=\"juandgm13\")"],
-        ["ok", "perfil cargado · 10+ años en aeronáutica · 14 proyectos · 1 obsesión: agentes de IA"],
+        ["ok", "perfil cargado · 10+ años en aeronáutica · 19 proyectos · 1 obsesión: agentes de IA"],
         ["think", "Voy a construir su CV en vivo para que lo veas."],
         ["call", "render_cv(style=\"creative\", lang=\"es\")"],
       ],
@@ -300,6 +350,7 @@ window.CV = {
       filterAll: "Todos",
       featured: "destacado",
       viewRepo: "ver repo ↗",
+      viewDemo: "ver web ↗",
       privateRepo: "🔒 privado",
       concept: "fase de concepto",
       running: "en ejecución",
@@ -317,7 +368,7 @@ window.CV = {
       boot: [
         ["think", "The user wants to meet this engineer. I need to load the profile."],
         ["call", "load_profile(handle=\"juandgm13\")"],
-        ["ok", "profile loaded · 10+ years in aerospace · 14 projects · 1 obsession: AI agents"],
+        ["ok", "profile loaded · 10+ years in aerospace · 19 projects · 1 obsession: AI agents"],
         ["think", "I'll build the CV live so you can watch."],
         ["call", "render_cv(style=\"creative\", lang=\"en\")"],
       ],
@@ -336,6 +387,7 @@ window.CV = {
       filterAll: "All",
       featured: "featured",
       viewRepo: "view repo ↗",
+      viewDemo: "view site ↗",
       privateRepo: "🔒 private",
       concept: "concept stage",
       running: "running",

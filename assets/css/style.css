@@ -233,6 +233,10 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
     var(--panel);
 }
 .card.concept .card__sig { color: var(--muted); }
+.repo-links { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.proj-status { color: var(--acc2); font-family: var(--mono); font-size: 12px; }
+.agent .proj-status { margin-top: 8px; }
+.proj-status.running { color: var(--acc); }
 .private-label { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 .card__stage { color: var(--acc2); border: 1px dashed var(--acc2); border-radius: 6px; padding: 0 6px; }
 

@@ -117,6 +117,7 @@
       const [fn, ...rest] = p.signature.split("(");
       return h("article", { class: `agent reveal${p.stage === "concept" ? " concept" : ""}` },
         h("div", { class: "agent__sig" }, h("b", { text: fn }), `(${rest.join("(")}`),
+        statusLine(p),
         h("p", { text: t(p.desc) }),
         h("div", { class: "card__foot" },
           h("div", { class: "tags" }, p.tags.map((tg) => h("span", { class: "tag", text: tg }))),
@@ -124,10 +125,15 @@
     }));
   }
 
-  const repoUrl = (p) => `https://github.com/${CV.profile.handle}/${p.name}`;
-  const repoLink = (p) => p.private
-    ? h("span", { class: "private-label", text: ui().privateRepo })
-    : h("a", { href: repoUrl(p), target: "_blank", rel: "noopener", text: ui().viewRepo });
+  const repoUrl = (p) => `https://github.com/${CV.profile.handle}/${p.name}${p.branch ? `/tree/${p.branch}` : ""}`;
+  const extLink = (href, text) => h("a", { href, target: "_blank", rel: "noopener", text });
+  const repoLink = (p) => h("span", { class: "repo-links" },
+    p.demo ? extLink(p.demo, ui().viewDemo) : null,
+    p.private ? h("span", { class: "private-label", text: ui().privateRepo }) : extLink(repoUrl(p), ui().viewRepo));
+  const statusLine = (p) => p.status
+    ? h("div", { class: `proj-status${p.status.running ? " running" : ""}` },
+        p.status.running ? spinner() : h("span", { "aria-hidden": "true", text: "◆" }), ` ${t(p.status.text)}`)
+    : null;
 
   function renderProjects() {
     const cats = ["all", ...Object.keys(CV.categories)];
@@ -146,6 +152,7 @@
           p.stage === "concept" ? h("span", { class: "card__stage", text: `◌ ${ui().concept}` }) : null),
         h("h3", { class: "card__name", text: p.display || p.name }),
         h("code", { class: "card__sig", text: p.signature }),
+        statusLine(p),
         h("p", { text: t(p.desc) }),
         h("div", { class: "tags" }, p.tags.map((tg) => h("span", { class: "tag", text: tg }))),
         h("div", { class: "card__foot" },
