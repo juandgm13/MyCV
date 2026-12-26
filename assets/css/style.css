@@ -193,7 +193,7 @@ main { margin-left: var(--nav-w); padding: 0 clamp(16px, 5vw, 72px); }
   background: var(--panel); border: 1px solid var(--line); transition: 0.25s;
 }
 .agent::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
   background: linear-gradient(120deg, var(--acc), transparent 40%, var(--acc2));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: 0.25s;
